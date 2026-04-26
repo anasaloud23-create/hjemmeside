@@ -9,13 +9,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (navToggle && mainNav) {
     navToggle.addEventListener("click", () => {
-      mainNav.classList.toggle("open");
+      const isOpen = mainNav.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
     mainNav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         mainNav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
       });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        mainNav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
     });
   }
 
@@ -41,4 +50,3 @@ document.addEventListener("DOMContentLoaded", () => {
     reveals.forEach((el) => el.classList.add("visible"));
   }
 });
-
